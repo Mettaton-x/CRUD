@@ -1,0 +1,2 @@
+# Los scripts SQL no deben poder descargarse desde Internet.
+Require all denied
