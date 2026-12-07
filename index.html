@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller automotriz - Control de servicios</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <div class="encabezado__marca">
+      <div class="encabezado__logo">T</div>
+      <div>
+        <p class="encabezado__titulo">Taller automotriz</p>
+        <p class="encabezado__subtitulo">Sistema de control de servicios</p>
+      </div>
+    </div>
+    <div class="encabezado__usuario">
+      Usuario: admin
+      <small>Administrador</small>
+    </div>
+  </header>
+
+  <!-- MENÚ DE NAVEGACIÓN -->
+  <nav class="menu">
+    <ul class="menu__lista">
+      <li><a class="menu__enlace" href="#">Inicio</a></li>
+      <li><a class="menu__enlace menu__enlace--activo" href="#">Órdenes</a></li>
+      <li><a class="menu__enlace" href="#">Nueva orden</a></li>
+      <li><a class="menu__enlace" href="#">Usuarios</a></li>
+      <li class="menu__salir"><a class="boton" href="#">Cerrar sesión</a></li>
+    </ul>
+  </nav>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="principal">
+
+    <!-- Cabecera de la página -->
+    <section class="principal__cabecera">
+      <div>
+        <h1>Consulta de órdenes de servicio</h1>
+        <p class="principal__descripcion">Busca por folio, cliente o placas, y filtra por estado.</p>
+      </div>
+      <a class="boton boton--principal" href="#">+ Nueva orden</a>
+    </section>
+
+    <!-- Búsqueda y filtros -->
+    <section class="tarjeta">
+      <form class="filtros" action="#" method="get">
+        <div class="campo">
+          <label for="buscar">Buscar</label>
+          <input type="text" id="buscar" name="buscar" placeholder="Folio, cliente o placas">
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado">
+            <option value="">Todos</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="proceso">En proceso</option>
+            <option value="terminada">Terminada</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha de ingreso</label>
+          <input type="date" id="fecha" name="fecha">
+        </div>
+        <button class="boton boton--principal" type="submit">Buscar</button>
+        <button class="boton" type="reset">Limpiar</button>
+      </form>
+    </section>
+
+    <!-- Tabla de órdenes -->
+    <section class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Cliente</th>
+            <th>Vehículo</th>
+            <th>Servicio</th>
+            <th>Estado</th>
+            <th>Costo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tabla__folio">OS-0048</td>
+            <td>Carlos Ramírez</td>
+            <td>Nissan Versa 2018</td>
+            <td>Cambio de frenos</td>
+            <td><span class="estado estado--proceso">En proceso</span></td>
+            <td>$1,850.00</td>
+            <td>
+              <div class="tabla__acciones">
+                <a class="boton boton--chico" href="#">Ver</a>
+                <a class="boton boton--chico" href="#">Editar</a>
+                <a class="boton boton--chico boton--peligro" href="#">Eliminar</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="tabla__folio">OS-0047</td>
+            <td>Ana Torres</td>
+            <td>Chevrolet Aveo 2015</td>
+            <td>Afinación mayor</td>
+            <td><span class="estado estado--pendiente">Pendiente</span></td>
+            <td>$0.00</td>
+            <td>
+              <div class="tabla__acciones">
+                <a class="boton boton--chico" href="#">Ver</a>
+                <a class="boton boton--chico" href="#">Editar</a>
+                <a class="boton boton--chico boton--peligro" href="#">Eliminar</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="tabla__folio">OS-0046</td>
+            <td>Luis Hernández</td>
+            <td>Ford Ranger 2020</td>
+            <td>Cambio de aceite</td>
+            <td><span class="estado estado--terminada">Terminada</span></td>
+            <td>$3,200.00</td>
+            <td>
+              <div class="tabla__acciones">
+                <a class="boton boton--chico" href="#">Ver</a>
+                <a class="boton boton--chico" href="#">Editar</a>
+                <a class="boton boton--chico boton--peligro" href="#">Eliminar</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="tabla__folio">OS-0045</td>
+            <td>María Gómez</td>
+            <td>VW Jetta 2017</td>
+            <td>Revisión eléctrica</td>
+            <td><span class="estado estado--cancelada">Cancelada</span></td>
+            <td>$0.00</td>
+            <td>
+              <div class="tabla__acciones">
+                <a class="boton boton--chico" href="#">Ver</a>
+                <a class="boton boton--chico" href="#">Editar</a>
+                <a class="boton boton--chico boton--peligro" href="#">Eliminar</a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Formulario de registro (ejemplo estático de la Etapa 5) -->
+    <section class="tarjeta" style="margin-top: 28px;">
+      <h2>Registrar orden de servicio</h2>
+      <form class="formulario" action="#" method="post">
+        <div class="campo">
+          <label for="cliente">Nombre completo *</label>
+          <input type="text" id="cliente" name="cliente" placeholder="Ej. Carlos Ramírez" required>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono *</label>
+          <input type="tel" id="telefono" name="telefono" required>
+          <p class="campo__error">Este campo es obligatorio.</p>
+        </div>
+        <div class="campo">
+          <label for="marca">Marca *</label>
+          <input type="text" id="marca" name="marca" placeholder="Ej. Nissan" required>
+        </div>
+        <div class="campo">
+          <label for="modelo">Modelo *</label>
+          <input type="text" id="modelo" name="modelo" placeholder="Ej. Versa" required>
+        </div>
+        <div class="campo">
+          <label for="placas">Placas *</label>
+          <input type="text" id="placas" name="placas" placeholder="ABC-123-D" required>
+        </div>
+        <div class="campo">
+          <label for="servicio">Tipo de servicio *</label>
+          <select id="servicio" name="servicio" required>
+            <option value="">Seleccionar...</option>
+            <option>Cambio de aceite</option>
+            <option>Cambio de frenos</option>
+            <option>Afinación mayor</option>
+            <option>Revisión eléctrica</option>
+          </select>
+        </div>
+        <div class="campo campo--completo">
+          <label for="descripcion">Descripción del problema *</label>
+          <textarea id="descripcion" name="descripcion" rows="3" placeholder="Describe el servicio solicitado" required></textarea>
+        </div>
+        <div class="campo">
+          <label for="costo">Costo estimado</label>
+          <input type="number" id="costo" name="costo" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="campo">
+          <label for="ingreso">Fecha de ingreso *</label>
+          <input type="date" id="ingreso" name="ingreso" required>
+        </div>
+        <div class="campo campo--completo acciones">
+          <button class="boton boton--principal" type="submit">Guardar orden</button>
+          <button class="boton" type="reset">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    Equipo: Integrante 1 · Integrante 2 · Integrante 3 &nbsp;|&nbsp; Taller automotriz © 2026
+  </footer>
+
+</body>
+</html>

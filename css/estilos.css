@@ -1,0 +1,400 @@
+/* ==========================================================
+   Taller automotriz - Hoja de estilos principal (Etapa 5)
+   Paleta: azul acero, naranja y gris claro
+   ========================================================== */
+
+/* 1. Variables de color (paleta de la Alternativa 1) */
+:root {
+  --azul: #1F3A5F;
+  --azul-claro: #DCE6F2;
+  --naranja: #F28C28;
+  --naranja-claro: #FDEBD3;
+  --gris: #E5E7EB;
+  --gris-texto: #6B7280;
+  --texto: #1F2937;
+  --borde: #CBD2DA;
+  --blanco: #FFFFFF;
+  --rojo: #B91C1C;
+  --rojo-claro: #FBE9E9;
+  --verde-claro: #D8F0E2;
+  --verde-texto: #1F6B45;
+}
+
+/* 2. Reglas generales */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: var(--texto);
+  background-color: var(--gris);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--azul);
+}
+
+h1, h2, h3 {
+  color: var(--azul);
+  margin: 0 0 8px 0;
+}
+
+h1 { font-size: 26px; }
+h2 { font-size: 18px; }
+
+/* 3. Encabezado */
+.encabezado {
+  background-color: var(--azul);
+  color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 14px 32px;
+  gap: 12px;
+}
+
+.encabezado__marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.encabezado__logo {
+  width: 40px;
+  height: 40px;
+  background-color: var(--naranja);
+  color: var(--azul);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.encabezado__titulo {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+  color: var(--blanco);
+}
+
+.encabezado__subtitulo {
+  font-size: 12px;
+  color: #C9D6E6;
+  margin: 0;
+}
+
+.encabezado__usuario {
+  text-align: right;
+  font-size: 14px;
+}
+
+.encabezado__usuario small {
+  display: block;
+  font-size: 12px;
+  color: #C9D6E6;
+}
+
+/* 4. Menú de navegación */
+.menu {
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+}
+
+.menu__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.menu__enlace {
+  display: block;
+  padding: 16px;
+  color: var(--gris-texto);
+  text-decoration: none;
+  font-weight: bold;
+  border-bottom: 3px solid transparent;
+}
+
+.menu__enlace:hover {
+  color: var(--azul);
+}
+
+.menu__enlace--activo {
+  color: var(--azul);
+  border-bottom-color: var(--naranja);
+}
+
+.menu__salir {
+  margin-left: auto;
+}
+
+/* 5. Área principal y pie de página */
+.principal {
+  padding: 28px 32px;
+  min-height: 60vh;
+}
+
+.principal__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.principal__descripcion {
+  color: var(--gris-texto);
+  margin: 0;
+}
+
+.tarjeta {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.pie {
+  background-color: var(--azul);
+  color: #C9D6E6;
+  text-align: center;
+  font-size: 12px;
+  padding: 16px 32px;
+}
+
+/* 6. Botones */
+.boton {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--azul);
+  background-color: var(--blanco);
+  color: var(--azul);
+  font-family: inherit;
+}
+
+.boton--principal {
+  background-color: var(--naranja);
+  border-color: var(--naranja);
+  color: var(--azul);
+}
+
+.boton--peligro {
+  background-color: var(--rojo);
+  border-color: var(--rojo);
+  color: var(--blanco);
+}
+
+.boton--chico {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.boton:hover {
+  opacity: 0.9;
+}
+
+.acciones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* 7. Formularios */
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo--completo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: var(--blanco);
+  color: var(--texto);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--naranja);
+  border-color: var(--naranja);
+}
+
+.campo--solo-lectura input {
+  background-color: #F3F4F6;
+  color: var(--gris-texto);
+}
+
+.campo__error {
+  color: var(--rojo);
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.ayuda {
+  color: var(--gris-texto);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* 8. Filtros de búsqueda */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.filtros .campo {
+  flex: 1 1 180px;
+}
+
+/* 9. Tablas */
+.tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background-color: var(--blanco);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabla th {
+  background-color: var(--azul);
+  color: var(--blanco);
+  text-align: left;
+  padding: 12px;
+  white-space: nowrap;
+}
+
+.tabla td {
+  padding: 12px;
+  border-bottom: 1px solid var(--gris);
+  vertical-align: middle;
+}
+
+.tabla tbody tr:nth-child(even) {
+  background-color: #F7F8FA;
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--naranja-claro);
+}
+
+.tabla__folio {
+  font-weight: bold;
+}
+
+.tabla__acciones {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Estados de la orden */
+.estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.estado--pendiente { background-color: var(--naranja-claro); color: #8A4700; }
+.estado--proceso { background-color: var(--azul-claro); color: var(--azul); }
+.estado--terminada { background-color: var(--verde-claro); color: var(--verde-texto); }
+.estado--cancelada { background-color: var(--gris); color: #4B5563; }
+
+/* 10. Mensajes */
+.mensaje {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.mensaje--error {
+  background-color: var(--rojo-claro);
+  color: var(--rojo);
+}
+
+.mensaje--exito {
+  background-color: var(--verde-claro);
+  color: var(--verde-texto);
+}
+
+/* 11. Diseño adaptable a celulares */
+@media (max-width: 760px) {
+  .encabezado,
+  .principal,
+  .pie {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .menu__lista {
+    padding: 0 8px;
+  }
+
+  .menu__enlace {
+    padding: 12px 10px;
+  }
+
+  .menu__salir {
+    margin-left: 0;
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .principal__cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
