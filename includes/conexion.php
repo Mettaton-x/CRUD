@@ -11,6 +11,7 @@ const DB_NAME = 'taller_db';
 const DB_USER = 'user_c8b6a1c4';
 const DB_PASS = 'pw_DvMiyWQh2eUISsMvrWEBNuCf7JlfJcXg';          // XAMPP trae el usuario root sin contraseña
 const DB_CHARSET = 'utf8mb4';
+const DB_PORT = '20184';
 
 /**
  * Devuelve la conexión PDO (se crea una sola vez por petición).
